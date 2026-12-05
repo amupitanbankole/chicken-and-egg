@@ -4,7 +4,7 @@ A PHP 8.2+, MySQL and Bootstrap 5 starter storefront for selling eggs, live chic
 
 ## Current retail prices
 - Farm-fresh eggs: ₦5,700 per crate
-- Live broilers: ₦12,000 per kg
+- Live broilers: ₦4,000 per kg
 - Dressed chicken: ₦5,000 per kg
 
 Prices are stored in the products table and can be adjusted from the admin inventory page.
