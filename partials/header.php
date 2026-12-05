@@ -10,7 +10,7 @@ $cartCount = cart_count();
 <link href="<?= e(url('assets/css/style.css')) ?>" rel="stylesheet">
 </head><body>
 <nav class="navbar navbar-expand-lg navbar-dark farm-nav"><div class="container">
-<a class="navbar-brand fw-bold" href="<?= e(url('index.php')) ?>">🐔 FarmFresh</a>
+<a class="navbar-brand fw-bold" href="<?= e(url('index.php')) ?>"><span class="brand-mark">🐔</span> Chicken and Egg</a>
 <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
 <div class="collapse navbar-collapse" id="mainNav"><ul class="navbar-nav ms-auto align-items-lg-center">
 <li class="nav-item"><a class="nav-link" href="<?= e(url('shop.php?category=eggs')) ?>">Eggs</a></li>
