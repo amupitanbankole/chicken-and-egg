@@ -1,0 +1,13 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>
+
+<DirectoryMatch "^.*/(config|database|src|partials)(/|$)">
+    Require all denied
+</DirectoryMatch>
+
+<FilesMatch "^(README\\.md|Dockerfile|\\.dockerignore)$">
+    Require all denied
+</FilesMatch>
