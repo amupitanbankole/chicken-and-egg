@@ -1,6 +1,8 @@
 <?php
 require __DIR__ . '/config/bootstrap.php';require_login();$id=(int)($_SESSION['last_order']??0);$s=db()->prepare('SELECT * FROM orders WHERE id=? AND user_id=?');$s->execute([$id,current_user()['id']]);$order=$s->fetch();if(!$order)redirect('account.php');
-$pageTitle='Order received';require __DIR__.'/partials/header.php';$msg='Hello, I placed order #'.$id.' for '.money($order['total_amount']).'. Please confirm payment and delivery arrangements.';
+$pageTitle='Order received';require __DIR__.'/partials/header.php';$msg='Hello, I placed order #'.$id.' for '.money($order['total_amount']).'. Please confirm delivery arrangements.';
 ?>
-<div class="container py-5"><div class="bg-white rounded-4 p-5 text-center"><h1 class="section-title">Thank you! Your order has been received.</h1><p>Order #<?= $id ?> • <?= money($order['total_amount']) ?></p><p>We will contact you to confirm availability, payment and delivery.</p><a class="btn btn-success btn-lg" href="https://wa.me/<?= e(setting('whatsapp_number')) ?>?text=<?= rawurlencode($msg) ?>">Confirm on WhatsApp</a><p class="mt-3"><a href="<?= e(url('account.php')) ?>">View order history</a></p></div></div>
+<div class="container py-5"><div class="bg-white rounded-4 p-5 text-center"><h1 class="section-title">Thank you! Your order has been received.</h1><p>Order #<?= $id ?> • <?= money($order['total_amount']) ?></p><p>Payment status: <strong><?= e($order['payment_status']) ?></strong></p>
+<?php if($order['payment_status']!=='paid' && setting('paystack_secret_key')): ?><form method="post" action="<?= e(url('paystack-init.php')) ?>"><?= csrf_field() ?><button class="btn btn-farm btn-lg">Pay securely online with Paystack</button></form><?php elseif(!$order['payment_reference']): ?><p class="text-secondary">Online payment is not yet configured. Contact us to confirm payment.</p><?php endif; ?>
+<a class="btn btn-success mt-3" href="https://wa.me/<?= e(setting('whatsapp_number')) ?>?text=<?= rawurlencode($msg) ?>">Confirm on WhatsApp</a><p class="mt-3"><a href="<?= e(url('account.php')) ?>">View order history</a></p></div></div>
 <?php require __DIR__.'/partials/footer.php'; ?>
