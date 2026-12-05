@@ -1,0 +1,6 @@
+<?php
+require __DIR__.'/config/bootstrap.php';verify_csrf();$error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){$s=db()->prepare('SELECT * FROM users WHERE email=?');$s->execute([strtolower(trim($_POST['email']??''))]);$u=$s->fetch();if($u&&password_verify($_POST['password']??'',$u['password_hash'])){session_regenerate_id(true);$_SESSION['user']=['id'=>$u['id'],'name'=>$u['name'],'email'=>$u['email'],'role'=>$u['role']];redirect('account.php');}$error='Email or password is incorrect.';}
+$pageTitle='Sign in';require __DIR__.'/partials/header.php';?>
+<div class="container py-5" style="max-width:520px"><div class="bg-white rounded-4 p-4"><h1 class="section-title">Sign in</h1><?php if($error): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif; ?><form method="post"><?= csrf_field() ?><label class="form-label">Email</label><input class="form-control mb-3" type="email" name="email" required><label class="form-label">Password</label><input class="form-control mb-3" type="password" name="password" required><button class="btn btn-farm w-100">Sign in</button></form><p class="mt-3">New customer? <a href="<?= e(url('register.php')) ?>">Create an account</a></p></div></div>
+<?php require __DIR__.'/partials/footer.php'; ?>
