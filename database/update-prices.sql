@@ -6,7 +6,7 @@ SET price = 5700.00, unit = 'crate',
 WHERE category = 'eggs' AND name = 'Farm Fresh Eggs';
 
 UPDATE products
-SET price = 12000.00, unit = 'kg',
+SET price = 4000.00, unit = 'kg',
     description = 'Live broilers sold by kilogram. Final weight is confirmed before fulfilment.'
 WHERE category = 'live-chicken' AND name = 'Live Broiler Chicken';
 
