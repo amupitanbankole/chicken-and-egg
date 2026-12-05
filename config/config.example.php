@@ -2,10 +2,10 @@
 declare(strict_types=1);
 
 return [
-    'app_name' => 'FarmFresh Chicken & Eggs',
+    'app_name' => 'Chicken and Egg',
     'base_url' => 'http://localhost/chicken-and-egg',
     'currency' => 'NGN',
-    'whatsapp_number' => '2348000000000', // International format, digits only
+    'whatsapp_number' => '2348144004959', // International format, digits only
     'database' => [
         'host' => '127.0.0.1',
         'name' => 'chicken_and_egg',
