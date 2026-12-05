@@ -2,11 +2,8 @@ Options -Indexes
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    RewriteRule ^(config|database|src|partials)(/|$) - [F,L,NC]
 </IfModule>
-
-<DirectoryMatch "^.*/(config|database|src|partials)(/|$)">
-    Require all denied
-</DirectoryMatch>
 
 <FilesMatch "^(README\\.md|Dockerfile|\\.dockerignore)$">
     Require all denied
