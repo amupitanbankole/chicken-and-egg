@@ -7,5 +7,5 @@ CREATE TABLE order_items(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,order_id 
 CREATE TABLE wholesale_leads(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,business_name VARCHAR(180) NOT NULL,contact_name VARCHAR(150) NOT NULL,phone VARCHAR(40) NOT NULL,email VARCHAR(190) NULL,business_type VARCHAR(100) NULL,estimated_volume VARCHAR(150) NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;
 INSERT INTO products(name,category,description,price,unit,stock_quantity,image_url) VALUES
 ('Farm Fresh Eggs','eggs','Fresh farm eggs sold by the crate.',5700,'crate',0,'https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=900&q=80'),
-('Live Broiler Chicken','live-chicken','Live broilers sold by kilogram. Final weight is confirmed before fulfilment.',12000,'kg',0,'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=900&q=80'),
+('Live Broiler Chicken','live-chicken','Live broilers sold by kilogram. Final weight is confirmed before fulfilment.',4000,'kg',0,'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=900&q=80'),
 ('Dressed Chicken','dressed-chicken','Cleaned and carefully packaged dressed chicken, sold by kilogram.',5000,'kg',0,'https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=900&q=80');
