@@ -6,5 +6,8 @@ RUN docker-php-ext-install pdo_mysql \
 WORKDIR /var/www/html
 COPY . /var/www/html/
 
-# Railway supplies PORT. Apache is configured at container start to listen on it.
-CMD ["sh", "-c", "PORT=${PORT:-8080}; sed -i 's/^Listen 80$/Listen '"${PORT}"'/' /etc/apache2/ports.conf; sed -i 's/<VirtualHost \\*:80>/<VirtualHost *:'"${PORT}"'>/' /etc/apache2/sites-available/000-default.conf; apache2-foreground"]
+# Railway supplies PORT; Apache must listen on that port and stay in the foreground.
+CMD PORT=${PORT:-8080}; \
+    sed -i "s|^Listen 80$|Listen ${PORT}|" /etc/apache2/ports.conf; \
+    sed -i "s|<VirtualHost [*]:80>|<VirtualHost *:${PORT}>|" /etc/apache2/sites-available/000-default.conf; \
+    exec apache2-foreground
